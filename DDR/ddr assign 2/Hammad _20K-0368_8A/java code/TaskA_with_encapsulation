@@ -1,0 +1,55 @@
+// SubscriptionPlan.java
+public interface SubscriptionPlan {
+    double calculateMonthlyFee();
+}
+
+// BasicPlan.java
+public class BasicPlan implements SubscriptionPlan {
+    private double monthlyFee;
+
+    public BasicPlan(double monthlyFee) {
+        this.monthlyFee = monthlyFee;
+    }
+
+    @Override
+    public double calculateMonthlyFee() {
+        return monthlyFee;
+    }
+}
+
+// PremiumPlan.java
+public class PremiumPlan implements SubscriptionPlan {
+    private double monthlyFee;
+
+    public PremiumPlan(double monthlyFee) {
+        this.monthlyFee = monthlyFee;
+    }
+
+    @Override
+    public double calculateMonthlyFee() {
+        return monthlyFee;
+    }
+}
+
+// SubscriptionService.java
+public class SubscriptionService {
+    public double subscribe(SubscriptionPlan plan) {
+        return plan.calculateMonthlyFee();
+    }
+}
+
+// Main.java
+public class Main {
+    public static void main(String[] args) {
+        SubscriptionPlan basicPlan = new BasicPlan(10.0);
+        SubscriptionPlan premiumPlan = new PremiumPlan(20.0);
+        
+        SubscriptionService subscriptionService = new SubscriptionService();
+        
+        double basicPlanFee = subscriptionService.subscribe(basicPlan);
+        double premiumPlanFee = subscriptionService.subscribe(premiumPlan);
+        
+        System.out.println("Basic Plan Monthly Fee: $" + basicPlanFee);
+        System.out.println("Premium Plan Monthly Fee: $" + premiumPlanFee);
+    }
+}

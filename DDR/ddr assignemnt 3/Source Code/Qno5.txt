@@ -1,0 +1,176 @@
+// AShape.java
+public interface AShape {
+    float area();
+    float perimeter();
+    boolean holds(float x, float y);
+    boolean holds(AShape shape);
+    boolean covers(AShape shape);
+}
+
+// ARectangle.java
+public class ARectangle implements AShape {
+    private float ptX;
+    private float ptY;
+    private float wd;
+    private float ht;
+
+    public ARectangle() {
+        this.ptX = 0;
+        this.ptY = 0;
+        this.wd = 1;
+        this.ht = 1;
+    }
+
+    public ARectangle(float ptX, float ptY, float wd, float ht) {
+        this.ptX = ptX;
+        this.ptY = ptY;
+        this.wd = wd;
+        this.ht = ht;
+    }
+
+    // Implement interface methods
+    @Override
+    public float area() {
+        return wd * ht;
+    }
+
+    @Override
+    public float perimeter() {
+        return 2 * (wd + ht);
+    }
+
+    @Override
+    public boolean holds(float x, float y) {
+        return x >= (ptX - wd / 2) && x <= (ptX + wd / 2) && y >= (ptY - ht / 2) && y <= (ptY + ht / 2);
+    }
+
+    @Override
+    public boolean holds(AShape shape) {
+        // Logic for holding another shape inside this rectangle
+        return false;
+    }
+
+    @Override
+    public boolean covers(AShape shape) {
+        // Logic for covering another shape
+        return false;
+    }
+}
+
+// ASquare.java
+public class ASquare implements AShape {
+    private float ptX;
+    private float ptY;
+    private float side;
+
+    public ASquare() {
+        this.ptX = 0;
+        this.ptY = 0;
+        this.side = 1;
+    }
+
+    public ASquare(float ptX, float ptY, float side) {
+        this.ptX = ptX;
+        this.ptY = ptY;
+        this.side = side;
+    }
+
+    // Implement interface methods
+    @Override
+    public float area() {
+        return side * side;
+    }
+
+    @Override
+    public float perimeter() {
+        return 4 * side;
+    }
+
+    @Override
+    public boolean holds(float x, float y) {
+        // Logic for checking if the point is inside the square
+        return false;
+    }
+
+    @Override
+    public boolean holds(AShape shape) {
+        // Logic for holding another shape inside this square
+        return false;
+    }
+
+    @Override
+    public boolean covers(AShape shape) {
+        // Logic for covering another shape
+        return false;
+    }
+}
+
+// ACircle.java
+public class ACircle implements AShape {
+    private float centerX;
+    private float centerY;
+    private float radius;
+
+    public ACircle() {
+        this.centerX = 0;
+        this.centerY = 0;
+        this.radius = 1;
+    }
+
+    public ACircle(float centerX, float centerY, float radius) {
+        this.centerX = centerX;
+        this.centerY = centerY;
+        this.radius = radius;
+    }
+
+    // Implement interface methods
+    @Override
+    public float area() {
+        return (float) (Math.PI * radius * radius);
+    }
+
+    @Override
+    public float perimeter() {
+        return (float) (2 * Math.PI * radius);
+    }
+
+    @Override
+    public boolean holds(float x, float y) {
+        // Logic for checking if the point is inside the circle
+        return false;
+    }
+
+    @Override
+    public boolean holds(AShape shape) {
+        // Logic for holding another shape inside this circle
+        return false;
+    }
+
+    @Override
+    public boolean covers(AShape shape) {
+        // Logic for covering another shape
+        return false;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        AShape rectangle = new ARectangle(1.5f, 1.5f, 5.5f, 4.9f);
+        AShape square = new ASquare(2.0f, 2.0f, 3.0f);
+        AShape circle = new ACircle(0.0f, 0.0f, 2.0f);
+
+        // Test rectangle
+        System.out.println("Rectangle Area: " + rectangle.area());
+        System.out.println("Rectangle Perimeter: " + rectangle.perimeter());
+        System.out.println("Rectangle holds(2.5, 2.5): " + rectangle.holds(2.5f, 2.5f));
+
+        // Test square
+        System.out.println("\nSquare Area: " + square.area());
+        System.out.println("Square Perimeter: " + square.perimeter());
+        System.out.println("Square holds(3.0, 3.0): " + square.holds(3.0f, 3.0f));
+
+        // Test circle
+        System.out.println("\nCircle Area: " + circle.area());
+        System.out.println("Circle Perimeter: " + circle.perimeter());
+        System.out.println("Circle holds(1.0, 1.0): " + circle.holds(1.0f, 1.0f));
+    }
+}

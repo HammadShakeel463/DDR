@@ -1,0 +1,26 @@
+// SubscriptionService.java
+public class SubscriptionService {
+    private double basicPlanMonthlyFee = 10.0;
+    private double premiumPlanMonthlyFee = 20.0;
+
+    public double subscribeBasicPlan() {
+        return basicPlanMonthlyFee;
+    }
+    
+    public double subscribePremiumPlan() {
+        return premiumPlanMonthlyFee;
+    }
+}
+
+// Main.java
+public class Main {
+    public static void main(String[] args) {
+        SubscriptionService subscriptionService = new SubscriptionService();
+        
+        double basicPlanFee = subscriptionService.subscribeBasicPlan();
+        double premiumPlanFee = subscriptionService.subscribePremiumPlan();
+        
+        System.out.println("Basic Plan Monthly Fee: $" + basicPlanFee);
+        System.out.println("Premium Plan Monthly Fee: $" + premiumPlanFee);
+    }
+}

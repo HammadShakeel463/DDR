@@ -1,0 +1,82 @@
+public class ARectangle {
+    private float ptX;
+    private float ptY;
+    private float wd;
+    private float ht;
+
+    public ARectangle() {
+        this.ptX = 0;
+        this.ptY = 0;
+        this.wd = 1;
+        this.ht = 1;
+    }
+
+    public ARectangle(float ptX, float ptY, float wd, float ht) {
+        this.ptX = ptX;
+        this.ptY = ptY;
+        this.wd = wd;
+        this.ht = ht;
+    }
+
+    public float getX() {
+        return ptX;
+    }
+
+    public void setX(float ptX) {
+        this.ptX = ptX;
+    }
+
+    public float getY() {
+        return ptY;
+    }
+
+    public void setY(float ptY) {
+        this.ptY = ptY;
+    }
+
+    public float getW() {
+        return wd;
+    }
+
+    public float getH() {
+        return ht;
+    }
+
+    public float area() {
+        return wd * ht;
+    }
+
+    public float perimeter() {
+        return 2 * (wd + ht);
+    }
+
+    public boolean holds(float x, float y) {
+        return x >= (ptX - wd / 2) && x <= (ptX + wd / 2) && y >= (ptY - ht / 2) && y <= (ptY + ht / 2);
+    }
+
+    public boolean holds(ARectangle rect) {
+        return holds(rect.getX() - rect.getW() / 2, rect.getY() - rect.getH() / 2) &&
+               holds(rect.getX() + rect.getW() / 2, rect.getY() + rect.getH() / 2);
+    }
+
+    public boolean covers(ARectangle rect) {
+        return !(rect.getX() - rect.getW() / 2 > ptX + wd / 2 || 
+                 rect.getX() + rect.getW() / 2 < ptX - wd / 2 ||
+                 rect.getY() - rect.getH() / 2 > ptY + ht / 2 || 
+                 rect.getY() + rect.getH() / 2 < ptY - ht / 2);
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        ARectangle rect01 = new ARectangle(1.5f, 1.5f, 5.5f, 4.9f);
+
+        System.out.println("Area: " + rect01.area());
+        System.out.println("Perimeter: " + rect01.perimeter());
+        System.out.println("holds(2.5, 2.5): " + rect01.holds(2.5f, 2.5f));
+        System.out.println("holds(new ARectangle(3, 5, 8.5, 3.5)): " + rect01.holds(new ARectangle(3, 5, 8.5f, 3.5f)));
+        System.out.println("covers(new ARectangle(3, 5, 2.3, 5.4)): " + rect01.covers(new ARectangle(3, 5, 2.3f, 5.4f)));
+    }
+}
+

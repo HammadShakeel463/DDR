@@ -1,0 +1,29 @@
+public class Main {
+    public static void main(String[] args) {
+        // 1. Factory Pattern
+        MessageFactory messageFactory = new MessageFactory();
+        Message textMessage = messageFactory.createMessage("text");
+        Message imageMessage = messageFactory.createMessage("image");
+
+        // 2. Decorator Pattern
+        Message encryptedMessage = new EncryptionDecorator(textMessage);
+        Message prioritizedMessage = new PriorityDecorator(imageMessage);
+
+        // 3. Observer Pattern
+        MessageObserver user1 = new UserObserver("User1");
+        MessageObserver user2 = new UserObserver("User2");
+
+        // Register observers
+        // ...
+
+        // 4. Adapter Pattern
+        MessageAdapter adapter = new MessageFormatAdapter(imageMessage);
+
+        // Send messages
+        textMessage.sendMessage();
+        imageMessage.sendMessage();
+        encryptedMessage.sendMessage();
+        prioritizedMessage.sendMessage();
+        adapter.convertMessage();
+    }
+}

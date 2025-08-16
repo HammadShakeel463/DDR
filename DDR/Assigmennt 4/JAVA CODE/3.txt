@@ -1,0 +1,18 @@
+// Observer interface
+interface MessageObserver {
+    void update(Message message);
+}
+
+// Concrete observer for notifying users
+class UserObserver implements MessageObserver {
+    private String username;
+
+    public UserObserver(String username) {
+        this.username = username;
+    }
+
+    @Override
+    public void update(Message message) {
+        System.out.println(username + " received a new message.");
+    }
+}

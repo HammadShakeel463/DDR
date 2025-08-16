@@ -1,0 +1,106 @@
+// CarFactory.java
+public interface CarFactory {
+    Car createCar();
+    Engine createEngine();
+}
+
+// SedanFactory.java
+public class SedanFactory implements CarFactory {
+    @Override
+    public Car createCar() {
+        return new Sedan();
+    }
+
+    @Override
+    public Engine createEngine() {
+        return new BasicEngine();
+    }
+}
+
+// SUVFactory.java
+public class SUVFactory implements CarFactory {
+    @Override
+    public Car createCar() {
+        return new SUV();
+    }
+
+    @Override
+    public Engine createEngine() {
+        return new TurboEngine();
+    }
+}
+
+// Car.java
+public interface Car {
+    void assemble();
+}
+
+// Sedan.java
+public class Sedan implements Car {
+    private String model;
+
+    public Sedan(String model) {
+        this.model = model;
+    }
+
+    @Override
+    public void assemble() {
+        System.out.println("Assembling Sedan " + model + "...");
+    }
+}
+
+// SUV.java
+public class SUV implements Car {
+    private String model;
+
+    public SUV(String model) {
+        this.model = model;
+    }
+
+    @Override
+    public void assemble() {
+        System.out.println("Assembling SUV " + model + "...");
+    }
+}
+
+// Engine.java
+public interface Engine {
+    // Engine interface
+}
+
+// BasicEngine.java
+public class BasicEngine implements Engine {
+    private int horsepower;
+
+    public BasicEngine(int horsepower) {
+        this.horsepower = horsepower;
+    }
+}
+
+// TurboEngine.java
+public class TurboEngine implements Engine {
+    private int horsepower;
+    private boolean isTurbocharged;
+
+    public TurboEngine(int horsepower, boolean isTurbocharged) {
+        this.horsepower = horsepower;
+        this.isTurbocharged = isTurbocharged;
+    }
+}
+
+// Main.java
+public class Main {
+    public static void main(String[] args) {
+        CarFactory sedanFactory = new SedanFactory();
+        CarFactory suvFactory = new SUVFactory();
+
+        Car sedan = sedanFactory.createCar();
+        Engine sedanEngine = sedanFactory.createEngine();
+
+        Car suv = suvFactory.createCar();
+        Engine suvEngine = suvFactory.createEngine();
+
+        sedan.assemble();
+        suv.assemble();
+    }
+}
